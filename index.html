@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise Sir Ji! 🎀</title>
+    <style>
+        body { margin: 0; font-family: 'Arial', sans-serif; background: #ffeef2; text-align: center; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+        .box { background: white; padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 85%; max-width: 400px; position: relative; z-index: 10; }
+        .hidden { display: none; }
+        h1 { color: #ff4d6d; font-size: 22px; }
+        button { padding: 12px 25px; margin: 10px; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 16px; transition: 0.3s; }
+        .yes-btn { background: #ff4d6d; color: white; }
+        .no-btn { background: #ddd; color: #333; position: absolute; }
+        .cracker-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+        .cake-animation { font-size: 60px; cursor: pointer; transition: transform 0.5s; }
+        .cake-cut { transform: scale(1.2) translateY(10px); opacity: 0.5; }
+        .cat-gif { width: 200px; border-radius: 15px; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <audio id="popSound"><source src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio>
+    <audio id="bdayMusic" loop><source src="https://assets.mixkit.co/active_storage/sfx/122/122-preview.mp3"></audio>
+
+    <div id="step1" class="box">
+        <h1>Heloooo sir ji🎀❤<br>Are you excited for your birthday?</h1>
+        <div style="height: 100px; position: relative; margin-top: 20px;">
+            <button class="yes-btn" onclick="nextStep(2)">Yes</button>
+            <button class="no-btn" id="no1" onmouseover="moveBtn('no1')" onclick="moveBtn('no1')">No</button>
+        </div>
+    </div>
+
+    <div id="step2" class="box hidden">
+        <h1>Are you REALLY excited for your birthday? 😍</h1>
+        <div style="height: 100px; position: relative; margin-top: 20px;">
+            <button class="yes-btn" onclick="showCelebration()">Yes</button>
+            <button class="no-btn" id="no2" onmouseover="moveBtn('no2')" onclick="moveBtn('no2')">No</button>
+        </div>
+    </div>
+
+    <div id="step3" class="box hidden">
+        <h1 style="font-size: 40px; line-height: 1.2;">HAPPY BIRTHDAYYYYY SIR JIIII 🎀💋</h1>
+        <p>Have a great night! ✨</p>
+        <button class="yes-btn" onclick="nextStep(4)">Let's Celebrate Your Bdy!</button>
+        <canvas id="fireworks" class="cracker-canvas"></canvas>
+    </div>
+
+    <div id="step4" class="box hidden">
+        <h1>Cut the Cake! 🎂</h1>
+        <div class="cake-animation" id="cake" onclick="cutCake()">🎂</div>
+        <p id="cake-msg">Tap on the cake to cut it!</p>
+    </div>
+
+    <div id="step5" class="box hidden">
+        <h1>Mwaaah! 😘💗🎁</h1>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNGJueW5qZzR4eG5qZzR4eG5qZzR4eG5qZzR4eG5qZzR4eG5qZzR4ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/KztT2c4u8mYYUiCiS0/giphy.gif" class="cat-gif" alt="Kiss Cat">
+        <p>Happppyyyyyy Birthdayyyyy Mere Baccha!</p>
+    </div>
+
+    <script>
+        function moveBtn(id) {
+            const btn = document.getElementById(id);
+            btn.style.left = Math.random() * 80 + '%';
+            btn.style.top = Math.random() * 80 + '%';
+            document.getElementById('popSound').play();
+        }
+
+        function nextStep(n) {
+            document.querySelectorAll('.box').forEach(b => b.classList.add('hidden'));
+            document.getElementById('step' + n).classList.remove('hidden');
+        }
+
+        function showCelebration() {
+            nextStep(3);
+            document.getElementById('bdayMusic').play();
+            startFireworks();
+        }
+
+        function cutCake() {
+            const cake = document.getElementById('cake');
+            cake.innerHTML = "🍰🍴"; 
+            cake.classList.add('cake-cut');
+            document.getElementById('cake-msg').innerText = "Yummy! Now here is your surprise...";
+            setTimeout(() => nextStep(5), 2000);
+        }
+
+        function startFireworks() {
+            const canvas = document.getElementById('fireworks');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            let particles = [];
+            for(let i=0; i<100; i++) particles.push({x: Math.random()*canvas.width, y: canvas.height, vx: Math.random()*4-2, vy: Math.random()*-10-5, c: 'hsl('+Math.random()*360+',100%,50%)'});
+            function draw() {
+                ctx.clearRect(0,0,canvas.width, canvas.height);
+                particles.forEach(p => {
+                    ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI*2); ctx.fill();
+                    p.x += p.vx; p.y += p.vy; p.vy += 0.1;
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+    </script>
+</body>
+</html>
